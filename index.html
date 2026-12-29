@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>E-HALSANGANDN | ئی - هەڵسەنگاندن</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Vazirmatn', 'Noto Sans Arabic', sans-serif;
+            background: #d8ecf8;
+            margin: 0;
+            padding: 0;
+            color: #003e7e;
+        }
+        /* Mobile app shell centered on desktop */
+        .app-shell {
+            width: 100%;
+            max-width: 440px;
+            min-height: 100vh;
+            margin: 0 auto;
+            position: relative;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #e6f4fc 0%, #d5ecfa 55%, #cfeaf9 100%);
+            box-shadow: 0 20px 60px rgba(0, 62, 126, 0.16);
+        }
+        /* Subtle diagonal translucent wave background */
+        .wave-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .wave-bg::before {
+            content: '';
+            position: absolute;
+            width: 180%;
+            height: 360px;
+            top: 18%;
+            left: -40%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(59, 130, 246, 0.08));
+            transform: rotate(-14deg);
+            border-radius: 50%;
+        }
+        .wave-bg::after {
+            content: '';
+            position: absolute;
+            width: 170%;
+            height: 320px;
+            bottom: 10%;
+            right: -35%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(27, 101, 153, 0.07));
+            transform: rotate(12deg);
+            border-radius: 50%;
+        }
+        /* Glassmorphism card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 18px 40px rgba(0, 62, 126, 0.10);
+        }
+        /* Curved dark blue dashboard header */
+        .dash-header {
+            background: linear-gradient(135deg, #003e7e 0%, #0a4c8a 60%, #105a9e 100%);
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .dash-header::before {
+            content: '';
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            top: -80px;
+            left: -60px;
+            pointer-events: none;
+        }
+        .dash-header::after {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.09);
+            bottom: -70px;
+            right: -30px;
+            pointer-events: none;
+        }
+        /* Screen transition animation */
+        .screen-fade {
+            animation: fadeInUp 0.28s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Section card tap feel */
+        .menu-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 62, 126, 0.07);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .menu-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 62, 126, 0.12);
+        }
+        .menu-card:active {
+            transform: scale(0.95);
+        }
+        /* Custom select arrow removal */
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        /* Toast animation */
+        .toast-show {
+            transform: translate(-50%, 0) !important;
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+        <div class="wave-bg"></div>
+
+        <!-- =============================================================== -->
+        <!-- SCREEN 1: LOGIN SCREEN (شاشەی چوونەژوورەوە)                     -->
+        <!-- =============================================================== -->
+        <section id="loginScreen" class="relative z-10 min-h-screen flex flex-col justify-center px-5 py-10">
+            <!-- Top Logos Row -->
+            <div class="flex items-center justify-center gap-6 mb-5">
+                <!-- Ministry Logo (1.png with clean SVG fallback) -->
+                <div class="w-20 h-20 flex items-center justify-center">
+                    <img src="1.png" alt="Ministry Logo" class="ministry-logo w-full h-full object-contain bg-transparent" onerror="handleLogoFallback(this)">
+                </div>
+                <!-- E-Halsangandn "E" SVG Logo -->
+                <div class="w-20 h-20 flex items-center justify-center">
+                    <svg viewBox="0 0 120 100" class="w-full h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg" aria-label="E-Halsangandn Logo">
+                        <defs>
+                            <linearGradient id="eGradLogin" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#06b6d4"/>
+                                <stop offset="55%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#003e7e"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="14" y="10" width="90" height="19" rx="9.5" fill="url(#eGradLogin)"/>
+                        <rect x="14" y="40.5" width="76" height="19" rx="9.5" fill="url(#eGradLogin)"/>
+                        <rect x="14" y="71" width="90" height="19" rx="9.5" fill="url(#eGradLogin)"/>
+                        <circle cx="96" cy="50" r="10.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5"/>
+                        <path d="M92.5 53.5L99.5 46.5M96.5 46.5H99.5V49.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Titles -->
+            <div class="text-center mb-7">
+                <h1 dir="ltr" class="text-[22px] font-extrabold tracking-[0.14em] text-[#1b6599] uppercase">E-HALSANGANDN</h1>
+                <p id="loginSubtitle" class="text-[23px] font-extrabold text-[#003e7e] mt-1">ئی - هەڵسەنگاندن</p>
+            </div>
+
+            <!-- Glassmorphism Login Card -->
+            <div class="glass-card rounded-[24px] p-6">
+                <!-- Language Selector -->
+                <div class="relative mb-5">
+                    <div class="absolute inset-y-0 start-4 flex items-center pointer-events-none text-[#003e7e]">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </div>
+                    <select id="languageSelect" class="w-full h-12 bg-white rounded-2xl ps-12 pe-10 text-[15px] font-semibold text-[#003e7e] shadow-sm border border-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-400 cursor-pointer">
+                        <option value="ckb">کوردی سۆرانی</option>
+                        <option value="kmr">کوردی بادینی</option>
+                        <option value="ar">العربية</option>
+                        <option value="en">English</option>
+                    </select>
+                    <div class="absolute inset-y-0 end-4 flex items-center pointer-events-none text-[#1b6599]">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="space-y-4" novalidate>
+                    <!-- User Code Input -->
+                    <div class="relative">
+                        <div class="absolute inset-y-0 start-4 flex items-center pointer-events-none text-[#1b6599]">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <input type="text" id="userCodeInput" inputmode="numeric" placeholder="کۆدی بەکارهێنەر"
+                            class="w-full h-[52px] bg-white rounded-full ps-12 pe-5 text-[15px] font-medium text-[#003e7e] placeholder:text-slate-400 border border-[#74b3dc] focus:outline-none focus:ring-2 focus:ring-[#3b82f6] focus:border-[#3b82f6] shadow-sm transition-all">
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="relative">
+                        <div class="absolute inset-y-0 start-4 flex items-center pointer-events-none text-[#1b6599]">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <input type="password" id="passwordInput" placeholder="وشەی نهێنی"
+                            class="w-full h-[52px] bg-white rounded-full ps-12 pe-12 text-[15px] font-medium text-[#003e7e] placeholder:text-slate-400 border border-[#74b3dc] focus:outline-none focus:ring-2 focus:ring-[#3b82f6] focus:border-[#3b82f6] shadow-sm transition-all">
+                        <button type="button" id="togglePasswordBtn" aria-label="Toggle Password"
+                            class="absolute inset-y-0 end-4 flex items-center text-[#1b6599] hover:text-[#003e7e] cursor-pointer">
+                            <svg id="eyeIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg id="eyeOffIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Error Message Banner -->
+                    <div id="loginError" class="hidden rounded-2xl bg-red-50 border border-red-200 text-red-600 px-4 py-2.5 text-[13.5px] font-semibold text-center">
+                        کۆدی بەکارهێنەر یان وشەی نهێنی هەڵەیە!
+                    </div>
+
+                    <!-- Primary Login Button -->
+                    <button type="submit" id="loginBtn"
+                        class="w-full h-[54px] bg-[#1a5c85] hover:bg-[#003e7e] active:scale-[0.98] text-white font-bold text-[17px] rounded-full shadow-lg shadow-[#1a5c85]/30 transition-all cursor-pointer mt-2">
+                        چوونە ژوورەوە
+                    </button>
+                </form>
+
+                <!-- Clear Cache Link -->
+                <div class="mt-5 flex justify-start">
+                    <button type="button" id="clearCacheBtn" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1b6599] hover:text-[#003e7e] transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v6"></path>
+                            <path d="M5 10h14l-1.5 10h-11z"></path>
+                            <path d="M8 10V8a4 4 0 0 1 8 0v2"></path>
+                        </svg>
+                        <span id="clearCacheText">داتا یان کاش؟</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SCREEN 2: MAIN DASHBOARD (داشبۆردی سەرەکی)                      -->
+        <!-- =============================================================== -->
+        <section id="dashboardScreen" class="hidden relative z-10 min-h-screen pb-[110px]">
+            <!-- Top Dark Blue Curved Header -->
+            <header class="dash-header px-4 pt-4 pb-12 text-white shadow-lg">
+                <!-- Shared Top Bar -->
+                <div class="relative z-10 flex items-center justify-between gap-2 mb-6">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="1.png" alt="Ministry Logo" class="ministry-logo h-9 w-9 object-contain bg-transparent shrink-0" onerror="handleLogoFallback(this)">
+                        <span class="w-[1px] h-7 bg-white/35 shrink-0"></span>
+                        <div class="flex items-center gap-2 min-w-0">
+                            <svg viewBox="0 0 120 100" class="h-7 w-auto shrink-0" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="eGradHdr1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="100%" stop-color="#0284c7"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="14" y="10" width="90" height="19" rx="9.5" fill="url(#eGradHdr1)"/>
+                                <rect x="14" y="40.5" width="76" height="19" rx="9.5" fill="url(#eGradHdr1)"/>
+                                <rect x="14" y="71" width="90" height="19" rx="9.5" fill="url(#eGradHdr1)"/>
+                                <circle cx="96" cy="50" r="10" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+                            </svg>
+                            <span class="brand-title font-bold text-[17px] text-white truncate">ئی-هەڵسەنگاندن</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" class="lang-cycle-btn w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-all cursor-pointer" aria-label="Change Language">
+                            <svg class="w-[18px] h-[18px] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="open-notif-btn w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-all cursor-pointer" aria-label="Notifications">
+                            <svg class="w-[18px] h-[18px] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Profile Row -->
+                <div class="relative z-10 flex items-center gap-3.5 px-1">
+                    <div class="w-[56px] h-[56px] rounded-full bg-white/20 border-2 border-white/60 flex items-center justify-center text-[19px] font-extrabold text-white shadow-inner shrink-0">
+                        ئ ق
+                    </div>
+                    <div class="min-w-0">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-white/15 text-[12px] font-semibold text-sky-100 mb-1">
+                            شەوتان باش
+                        </span>
+                        <h2 class="text-[18px] font-bold text-white truncate">ئاقیار قادر احمد حمه</h2>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Overlapping Notification Banner Card -->
+            <div class="px-4 -mt-7 relative z-20 mb-6">
+                <button type="button" id="announcementBannerBtn"
+                    class="w-full bg-white rounded-[20px] p-4 shadow-[0_10px_25px_rgba(0,62,126,0.10)] flex items-center justify-between gap-3 text-start hover:bg-sky-50/40 active:scale-[0.98] transition-all cursor-pointer">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-[#e8f2ff] text-[#3b82f6] flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[15px] font-bold text-[#003e7e]">ئاگادارییەکان</p>
+                            <p class="text-[13px] font-medium text-slate-500 truncate">پشوو- هەڵەبجە</p>
+                        </div>
+                    </div>
+                    <svg class="w-5 h-5 text-[#1b6599] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Section Title -->
+            <div class="px-5 mb-4 flex items-center gap-2.5">
+                <span class="w-1.5 h-6 rounded-full bg-[#1b6599]"></span>
+                <h3 class="text-[17px] font-extrabold text-[#003e7e]">بەشە سەرەکییەکان</h3>
+            </div>
+
+            <!-- 3x3 Grid of Main Section Cards -->
+            <div class="px-4 grid grid-cols-3 gap-3">
+                <!-- 1. نمرەکان (Opens Screen 3) -->
+                <button type="button" data-action="grades" class="menu-card p-3.5 flex flex-col items-center justify-center gap-2.5 text-center cursor-pointer">
+                    <div class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-[#e6f1fe] text-[#2563eb] flex items-center justify-center">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 2.6 1.1 2.2 2.4.35-1.75 1.7.41 2.4L12 10.1l-2.16 1.15.41-2.4-1.75-1.7 2.4-.35L12 4.6z"/>
+                            <path d="M8.5 13.5 7 22l5-2.6L17 22l-1.5-8.5c-1 .6-2.2 1-3.5 1s-2.5-.4-3.5-1z"/>
+                        </svg>
+                    </div>
+                    <span class="text-[12.5px] font-bold text-[#003e7e] leading-tight">نمرەکان</span>
+                </button>
+
+                <!-- 2. هەڵسەنگاندن -->
+                <button type="button" data-section="هەڵسەنگاندن" class="menu-card p-3.5 flex flex-col items-center justify-center gap-2.5 text-center cursor-pointer">
+                    <div class="w-[52px] h-[52px] rounded-full bg-[#e6f1fe] text-[#2563eb] flex items-center justify-center">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </div>
+                    <span class="text-[12.5px] font-bold text-[#003e7e] leading-tight">هەڵسەنگاندن</span>
+                </button>
+
+                <!-- 3. خشتەی وانەکان -->
+                <button type="button" data-section="خشتەی وانەکان" class="menu-card p-3.5 flex flex-col items-center justify-center gap-2.5 text-center cursor-pointer">
+                    <div class="w-[52px] h-[52px] rounded-full bg-[#e6f1fe] text-[#2563eb] flex items-center justify-center">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <span class="text-[12.5px] font-bold text-[#003e7e] leading-tight">خشتەی وانەکان</span>
+                </button>
+
+                <!-- 4. تاقیکردنەوەکان -->
+                <button type="button" data-section="تاقیکردنەوەکان" class="menu-card p-3.5 flex flex-col items-center justify-center gap-2.5 text-center cursor-pointer">
+                    <div class="w-[52px] h-[52px] rounded-full bg-[#e1f8f0] text-[#059669] flex items-center justify-center">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </div>
+                    <span class="text-[12.5px] font-bold text-[#003e7e] leading-tight">تاقیکردنەوەکان</span>
+                </button>
+
+                <!-- 5. ئەرکی ماڵەوە -->
+                <button type="button" data-section="ئەرکی ماڵەوە" class="menu-card p-3.5 flex flex-col items-center justify-center gap-2.5 text-center cursor-pointer">
+                    <div class="w-[52px] h-[52px] rounded-full bg-[#e1f8f0] text-[#059669] flex items-center justify-center">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-[12.5px] font-bold text-[#003e7e] leading-tight">ئەرکی ماڵەوە</span>
+                </button>
+
+                <!-- 6. راپرسی -->
+                <button type="button" data-section="راپرسی" class="menu-card p-3.5 flex flex-col items-center justify-center gap-2.5 text-center cursor-pointer">
+                    <div class="w-[52px] h-[52px] rounded-full bg-[#e1f8f0] text-[#059669] flex items-center justify-center">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                    </div>
+                    <span class="text-[12.5px] font-bold text-[#003e7e] leading-tight">راپرسی</span>
+                </button>
+
+                <!-- 7. قوتابخانەکەم (Purple E SVG) -->
+                <button type="button" data-section="قوتابخانەکەم" class="menu-card p-3.5 flex flex-col items-center justify-center gap-2.5 text-center cursor-pointer">
+                    <div class="w-[52px] h-[52px] rounded-full bg-[#f3e8ff] flex items-center justify-center">
+                        <svg viewBox="0 0 120 100" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="ePurple" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#c084fc"/>
+                                    <stop offset="100%" stop-color="#6b21a8"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="14" y="10" width="90" height="19" rx="9.5" fill="url(#ePurple)"/>
+                            <rect x="14" y="40.5" width="76" height="19" rx="9.5" fill="url(#ePurple)"/>
+                            <rect x="14" y="71" width="90" height="19" rx="9.5" fill="url(#ePurple)"/>
+                            <circle cx="96" cy="50" r="10" fill="#7e22ce"/>
+                        </svg>
+                    </div>
+                    <span class="text-[12px] font-bold text-[#003e7e] leading-tight">قوتابخانەکەم</span>
+                </button>
+
+                <!-- 8. کتێبخانەی گشتی (Green E SVG) -->
+                <button type="button" data-section="کتێبخانەی گشتی" class="menu-card p-3.5 flex flex-col items-center justify-center gap-2.5 text-center cursor-pointer">
+                    <div class="w-[52px] h-[52px] rounded-full bg-[#dcfce7] flex items-center justify-center">
+                        <svg viewBox="0 0 120 100" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="eGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#4ade80"/>
+                                    <stop offset="100%" stop-color="#166534"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="14" y="10" width="90" height="19" rx="9.5" fill="url(#eGreen)"/>
+                            <rect x="14" y="40.5" width="76" height="19" rx="9.5" fill="url(#eGreen)"/>
+                            <rect x="14" y="71" width="90" height="19" rx="9.5" fill="url(#eGreen)"/>
+                            <circle cx="96" cy="50" r="10" fill="#15803d"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11.5px] font-bold text-[#003e7e] leading-tight">کتێبخانەی گشتی</span>
+                </button>
+
+                <!-- 9. ریزبەندی قوتابخانەکان (Gold E SVG) -->
+                <button type="button" data-section="ریزبەندی قوتابخانەکان" class="menu-card p-3.5 flex flex-col items-center justify-center gap-2.5 text-center cursor-pointer">
+                    <div class="w-[52px] h-[52px] rounded-full bg-[#fef3c7] flex items-center justify-center">
+                        <svg viewBox="0 0 120 100" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="eGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#fbbf24"/>
+                                    <stop offset="100%" stop-color="#b45309"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="14" y="10" width="90" height="19" rx="9.5" fill="url(#eGold)"/>
+                            <rect x="14" y="40.5" width="76" height="19" rx="9.5" fill="url(#eGold)"/>
+                            <rect x="14" y="71" width="90" height="19" rx="9.5" fill="url(#eGold)"/>
+                            <circle cx="96" cy="50" r="10" fill="#d97706"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] font-bold text-[#003e7e] leading-tight">ریزبەندی قوتابخانەکان</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SCREEN 3: GRADES SCREEN (نمرەکان - ٢٠٢٦)                        -->
+        <!-- =============================================================== -->
+        <section id="gradesScreen" class="hidden relative z-10 min-h-screen flex flex-col pb-[110px]">
+            <!-- Top Dark Blue Bar -->
+            <header class="w-full bg-[#003e7e] px-4 py-3.5 text-white shadow-md">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="1.png" alt="Ministry Logo" class="ministry-logo h-9 w-9 object-contain bg-transparent shrink-0" onerror="handleLogoFallback(this)">
+                        <span class="w-[1px] h-7 bg-white/35 shrink-0"></span>
+                        <div class="flex items-center gap-2 min-w-0">
+                            <svg viewBox="0 0 120 100" class="h-7 w-auto shrink-0" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="eGradHdr2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="100%" stop-color="#0284c7"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="14" y="10" width="90" height="19" rx="9.5" fill="url(#eGradHdr2)"/>
+                                <rect x="14" y="40.5" width="76" height="19" rx="9.5" fill="url(#eGradHdr2)"/>
+                                <rect x="14" y="71" width="90" height="19" rx="9.5" fill="url(#eGradHdr2)"/>
+                                <circle cx="96" cy="50" r="10" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+                            </svg>
+                            <span class="brand-title font-bold text-[17px] text-white truncate">ئی-هەڵسەنگاندن</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" class="lang-cycle-btn w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-all cursor-pointer" aria-label="Change Language">
+                            <svg class="w-[18px] h-[18px] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="open-notif-btn w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-all cursor-pointer" aria-label="Notifications">
+                            <svg class="w-[18px] h-[18px] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Grades Content -->
+            <div class="px-4 pt-4 flex-1 flex flex-col">
+                <!-- Deep Blue Hero Banner -->
+                <div class="w-full rounded-[20px] bg-gradient-to-l from-[#0a4c8a] to-[#003e7e] p-4 flex items-center gap-4 shadow-md mb-5">
+                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm text-[#0a4c8a]">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 2.6 1.1 2.2 2.4.35-1.75 1.7.41 2.4L12 10.1l-2.16 1.15.41-2.4-1.75-1.7 2.4-.35L12 4.6z"/>
+                            <path d="M8.5 13.5 7 22l5-2.6L17 22l-1.5-8.5c-1 .6-2.2 1-3.5 1s-2.5-.4-3.5-1z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-[21px] font-bold text-white">نمرەکان - ٢٠٢٦</h2>
+                </div>
+
+                <!-- 2x2 Filter Controls Grid -->
+                <div class="grid grid-cols-2 gap-3 mb-3.5">
+                    <!-- Right: وەرز -->
+                    <div>
+                        <label for="semesterSelect" class="block text-[14px] font-bold text-[#003e7e] mb-1.5 px-1">وەرز</label>
+                        <div class="relative">
+                            <select id="semesterSelect" class="w-full h-12 bg-white rounded-2xl ps-4 pe-9 text-[14px] font-semibold text-[#003e7e] shadow-sm border border-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-300 cursor-pointer">
+                                <option value="1">وەرزی یەکەم</option>
+                                <option value="2">وەرزی دووەم</option>
+                            </select>
+                            <svg class="w-4 h-4 text-[#003e7e] pointer-events-none absolute end-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Left: خول -->
+                    <div>
+                        <label for="roundSelect" class="block text-[14px] font-bold text-[#003e7e] mb-1.5 px-1">خول</label>
+                        <div class="relative">
+                            <select id="roundSelect" class="w-full h-12 bg-white rounded-2xl ps-4 pe-9 text-[14px] font-semibold text-[#003e7e] shadow-sm border border-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-300 cursor-pointer">
+                                <option value="1">خولی یەکەم</option>
+                                <option value="2">خولی دووەم</option>
+                            </select>
+                            <svg class="w-4 h-4 text-[#003e7e] pointer-events-none absolute end-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons Row -->
+                <div class="grid grid-cols-2 gap-3 mb-8">
+                    <button type="button" id="gradesSearchBtn"
+                        class="h-14 bg-white hover:bg-sky-50 active:scale-[0.97] rounded-2xl px-4 shadow-sm border border-sky-100 flex items-center justify-center gap-2 text-[#003e7e] font-bold text-[15px] transition-all cursor-pointer">
+                        <svg id="searchIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <svg id="searchSpinner" class="hidden w-5 h-5 animate-spin text-[#003e7e]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                        </svg>
+                        <span>گەڕان</span>
+                    </button>
+
+                    <button type="button" id="examResultsBtn"
+                        class="h-14 bg-white hover:bg-sky-50 active:scale-[0.97] rounded-2xl px-3 shadow-sm border border-sky-100 flex items-center justify-center gap-2 text-[#003e7e] font-bold text-[12.5px] transition-all cursor-pointer overflow-hidden">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                            <line x1="7" y1="10" x2="17" y2="10"></line>
+                            <line x1="7" y1="14" x2="13" y2="14"></line>
+                        </svg>
+                        <span class="truncate">ئەنجامی تاقیکردنەوەی قوتاب...</span>
+                    </button>
+                </div>
+
+                <!-- Empty State Area -->
+                <div class="flex-1 flex flex-col items-center justify-center py-6">
+                    <div class="w-24 h-24 rounded-full bg-[#cde2f1] flex items-center justify-center mb-3.5 shadow-inner text-[#003e7e]">
+                        <svg class="w-11 h-11" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 2.6 1.1 2.2 2.4.35-1.75 1.7.41 2.4L12 10.1l-2.16 1.15.41-2.4-1.75-1.7 2.4-.35L12 4.6z"/>
+                            <path d="M8.5 13.5 7 22l5-2.6L17 22l-1.5-8.5c-1 .6-2.2 1-3.5 1s-2.5-.4-3.5-1z"/>
+                        </svg>
+                    </div>
+                    <p id="gradesEmptyText" class="text-[17px] font-bold text-[#003e7e] transition-opacity">هیچ نمرەیەک نییە</p>
+                </div>
+
+                <!-- Supported By Card -->
+                <div class="w-full bg-white rounded-[20px] border border-cyan-400/70 px-5 pt-3.5 pb-4 shadow-sm mt-4">
+                    <p dir="ltr" class="text-center text-[12px] font-extrabold tracking-[0.15em] text-[#64748b] uppercase mb-3">
+                        SUPPORTED BY
+                    </p>
+                    <div class="flex items-center justify-around">
+                        <!-- Right (in RTL): Ministry Logo -->
+                        <div class="w-16 h-12 flex items-center justify-center">
+                            <img src="1.png" alt="Ministry Logo" class="ministry-logo w-full h-full object-contain bg-transparent" onerror="handleLogoFallback(this)">
+                        </div>
+                        <!-- Divider -->
+                        <span class="w-[2px] h-10 bg-cyan-400 rounded-full"></span>
+                        <!-- Left (in RTL): Blue Wing/Book SVG Logo -->
+                        <div class="w-16 h-12 flex items-center justify-center">
+                            <svg viewBox="0 0 100 80" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M50 12 C42 28 38 42 50 58 C62 42 58 28 50 12 Z" fill="#0ea5e9"/>
+                                <path d="M22 28 C22 46 32 58 48 64 C40 48 34 36 22 28 Z" fill="#0284c7"/>
+                                <path d="M78 28 C78 46 68 58 52 64 C60 48 66 36 78 28 Z" fill="#0284c7"/>
+                                <path d="M12 44 C18 62 34 70 48 70 C36 62 24 54 12 44 Z" fill="#38bdf8"/>
+                                <path d="M88 44 C82 62 66 70 52 70 C64 62 76 54 88 44 Z" fill="#38bdf8"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SHARED FIXED BOTTOM NAVIGATION BAR (Screens 2 & 3)              -->
+        <!-- =============================================================== -->
+        <nav id="bottomNav" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] h-[68px] bg-[#003e7e] shadow-[0_-8px_24px_rgba(0,62,126,0.22)] z-40 px-6 flex items-center justify-between">
+            <!-- Right Side Icons (RTL: Far Right = Medal, Inner Right = Book) -->
+            <div class="flex items-center gap-8">
+                <button type="button" id="navGradesBtn" class="p-2 text-sky-200/80 hover:text-white transition-all cursor-pointer" aria-label="نمرەکان">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="6"></circle>
+                        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                    </svg>
+                </button>
+                <button type="button" id="navBookBtn" class="p-2 text-sky-200/80 hover:text-white transition-all cursor-pointer" aria-label="وانەکان">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Center Raised Floating Action Button (Returns to Dashboard) -->
+            <button type="button" id="navHomeFab" aria-label="سەرەکی"
+                class="absolute left-1/2 -translate-x-1/2 -top-7 w-[68px] h-[68px] rounded-full bg-white shadow-[0_8px_24px_rgba(0,62,126,0.28)] border-4 border-[#e6f4fc] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+                <svg viewBox="0 0 120 100" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="eFabGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#06b6d4"/>
+                            <stop offset="55%" stop-color="#0284c7"/>
+                            <stop offset="100%" stop-color="#003e7e"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="14" y="10" width="90" height="19" rx="9.5" fill="url(#eFabGrad)"/>
+                    <rect x="14" y="40.5" width="76" height="19" rx="9.5" fill="url(#eFabGrad)"/>
+                    <rect x="14" y="71" width="90" height="19" rx="9.5" fill="url(#eFabGrad)"/>
+                    <circle cx="96" cy="50" r="10" fill="#0284c7"/>
+                </svg>
+            </button>
+
+            <!-- Left Side Icons (RTL: Inner Left = Bell, Far Left = Profile) -->
+            <div class="flex items-center gap-8">
+                <button type="button" class="open-notif-btn p-2 text-sky-200/80 hover:text-white transition-all cursor-pointer" aria-label="ئاگادارییەکان">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </button>
+                <button type="button" id="navProfileBtn" class="p-2 text-sky-200/80 hover:text-white transition-all cursor-pointer" aria-label="پڕۆفایل">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- =============================================================== -->
+        <!-- MODALS                                                          -->
+        <!-- =============================================================== -->
+        <!-- Info / Notifications Modal -->
+        <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#003e7e]/40 backdrop-blur-sm">
+            <div class="w-full max-w-[360px] bg-white rounded-[24px] p-6 shadow-2xl text-center screen-fade">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#e6f1fe] text-[#0a4c8a] flex items-center justify-center">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                </div>
+                <h3 id="infoModalTitle" class="text-[18px] font-bold text-[#003e7e] mb-2">زانیاری</h3>
+                <p id="infoModalBody" class="text-[14px] text-slate-600 leading-relaxed mb-5">ئەم بەشە بەم زووانە بەردەست دەبێت.</p>
+                <button type="button" id="closeInfoModalBtn" class="w-full h-11 rounded-full bg-[#003e7e] hover:bg-[#0a4c8a] text-white font-bold text-[15px] transition-colors cursor-pointer">
+                    داخستن
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile & Logout Modal -->
+        <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#003e7e]/40 backdrop-blur-sm">
+            <div class="w-full max-w-[360px] bg-white rounded-[24px] p-6 shadow-2xl text-center screen-fade">
+                <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br from-[#003e7e] to-[#1b6599] text-white text-[22px] font-extrabold flex items-center justify-center shadow-md">
+                    ئ ق
+                </div>
+                <h3 class="text-[18px] font-bold text-[#003e7e]">ئاقیار قادر احمد حمه</h3>
+                <p class="text-[14px] font-semibold text-slate-500 mt-1 mb-5">کۆدی بەکارهێنەر: <span class="text-[#1b6599]">476403</span></p>
+                <div class="space-y-2.5">
+                    <button type="button" id="logoutBtn" class="w-full h-11 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-[15px] transition-colors cursor-pointer">
+                        چوونەدەرەوە
+                    </button>
+                    <button type="button" id="closeProfileModalBtn" class="w-full h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-[#003e7e] font-bold text-[15px] transition-colors cursor-pointer">
+                        داخستن
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Results Image Modal -->
+        <div id="examImgModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#003e7e]/70 backdrop-blur-sm">
+            <div class="relative w-full max-w-[420px] max-h-[90vh] overflow-auto bg-white rounded-[20px] p-3 shadow-2xl">
+                <button type="button" id="closeExamImgBtn" aria-label="داخستن"
+                    class="absolute top-2 end-2 z-10 w-9 h-9 rounded-full bg-[#003e7e] hover:bg-[#0a4c8a] text-white font-bold text-[15px] flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+                <img src="2.png" alt="ئەنجامی تاقیکردنەوە" class="w-full h-auto rounded-xl">
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-[60] bg-[#003e7e] text-white px-5 py-2.5 rounded-full text-[13.5px] font-semibold shadow-lg transition-all duration-300 whitespace-nowrap">
+            پەیام
+        </div>
+    </div>
+
+    <script>
+        // Fallback SVG emblem if 1.png is missing
+        function handleLogoFallback(img) {
+            img.onerror = null;
+            const svg = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="44" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+                    <path d="M50 18 L58 38 L80 38 L62 50 L68 72 L50 58 L32 72 L38 50 L20 38 L42 38 Z" fill="#d97706"/>
+                </svg>
+            `)}`;
+            img.src = svg;
+        }
+
+        // Language Translations
+        const i18n = {
+            ckb: {
+                dir: 'rtl',
+                subtitle: 'ئی - هەڵسەنگاندن',
+                brand: 'ئی-هەڵسەنگاندن',
+                userPh: 'کۆدی بەکارهێنەر',
+                passPh: 'وشەی نهێنی',
+                loginBtn: 'چوونە ژوورەوە',
+                clearCache: 'داتا یان کاش؟',
+                error: 'کۆدی بەکارهێنەر یان وشەی نهێنی هەڵەیە!',
+                cacheCleared: 'کاش بە سەرکەوتوویی پاککرایەوە.',
+                label: 'کوردی سۆرانی'
+            },
+            kmr: {
+                dir: 'rtl',
+                subtitle: 'ئی - هەلسەنگاندن',
+                brand: 'ئی-هەلسەنگاندن',
+                userPh: 'کۆدێ بکارهێنەری',
+                passPh: 'پەیڤا نهێنی',
+                loginBtn: 'چوونە ژوور',
+                clearCache: 'داتا یان کاش؟',
+                error: 'کۆدێ بکارهێنەری یان پەیڤا نهێنی شاشە!',
+                cacheCleared: 'کاش ب سەرکەفتی هاتە پاقژکرن.',
+                label: 'کوردی بادینی'
+            },
+            ar: {
+                dir: 'rtl',
+                subtitle: 'إي - التقييم',
+                brand: 'إي-التقييم',
+                userPh: 'رمز المستخدم',
+                passPh: 'كلمة المرور',
+                loginBtn: 'تسجيل الدخول',
+                clearCache: 'البيانات أم الذاكرة المؤقتة؟',
+                error: 'رمز المستخدم أو كلمة المرور غير صحيحة!',
+                cacheCleared: 'تم مسح الذاكرة المؤقتة بنجاح.',
+                label: 'العربية'
+            },
+            en: {
+                dir: 'ltr',
+                subtitle: 'E-Evaluation Portal',
+                brand: 'E-Halsangandn',
+                userPh: 'User Code',
+                passPh: 'Password',
+                loginBtn: 'Login',
+                clearCache: 'Data or Cache?',
+                error: 'Invalid user code or password!',
+                cacheCleared: 'Cache cleared successfully.',
+                label: 'English'
+            }
+        };
+
+        // DOM References
+        const loginScreen = document.getElementById('loginScreen');
+        const dashboardScreen = document.getElementById('dashboardScreen');
+        const gradesScreen = document.getElementById('gradesScreen');
+        const bottomNav = document.getElementById('bottomNav');
+
+        const languageSelect = document.getElementById('languageSelect');
+        const loginForm = document.getElementById('loginForm');
+        const userCodeInput = document.getElementById('userCodeInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+        const eyeIcon = document.getElementById('eyeIcon');
+        const eyeOffIcon = document.getElementById('eyeOffIcon');
+        const loginError = document.getElementById('loginError');
+        const clearCacheBtn = document.getElementById('clearCacheBtn');
+
+        const navGradesBtn = document.getElementById('navGradesBtn');
+        const navBookBtn = document.getElementById('navBookBtn');
+        const navHomeFab = document.getElementById('navHomeFab');
+        const navProfileBtn = document.getElementById('navProfileBtn');
+
+        const infoModal = document.getElementById('infoModal');
+        const infoModalTitle = document.getElementById('infoModalTitle');
+        const infoModalBody = document.getElementById('infoModalBody');
+        const closeInfoModalBtn = document.getElementById('closeInfoModalBtn');
+
+        const profileModal = document.getElementById('profileModal');
+        const closeProfileModalBtn = document.getElementById('closeProfileModalBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        const gradesSearchBtn = document.getElementById('gradesSearchBtn');
+        const searchIcon = document.getElementById('searchIcon');
+        const searchSpinner = document.getElementById('searchSpinner');
+        const gradesEmptyText = document.getElementById('gradesEmptyText');
+        const examResultsBtn = document.getElementById('examResultsBtn');
+
+        const examImgModal = document.getElementById('examImgModal');
+        const closeExamImgBtn = document.getElementById('closeExamImgBtn');
+
+        const toast = document.getElementById('toast');
+        let currentLang = localStorage.getItem('eh_lang') || 'ckb';
+        let toastTimer = null;
+
+        // Helper: Show Toast
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('toast-show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('toast-show');
+            }, 2200);
+        }
+
+        // Helper: Apply Language
+        function applyLanguage(lang) {
+            if (!i18n[lang]) lang = 'ckb';
+            currentLang = lang;
+            localStorage.setItem('eh_lang', lang);
+            const t = i18n[lang];
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = t.dir;
+            languageSelect.value = lang;
+
+            document.getElementById('loginSubtitle').textContent = t.subtitle;
+            document.querySelectorAll('.brand-title').forEach(el => el.textContent = t.brand);
+            userCodeInput.placeholder = t.userPh;
+            passwordInput.placeholder = t.passPh;
+            document.getElementById('loginBtn').textContent = t.loginBtn;
+            document.getElementById('clearCacheText').textContent = t.clearCache;
+            loginError.textContent = t.error;
+        }
+
+        // Helper: Screen Switching
+        function showScreen(name) {
+            loginScreen.classList.add('hidden');
+            dashboardScreen.classList.add('hidden');
+            gradesScreen.classList.add('hidden');
+
+            if (name === 'login') {
+                bottomNav.classList.add('hidden');
+                loginScreen.classList.remove('hidden');
+                triggerAnim(loginScreen);
+            } else if (name === 'dashboard') {
+                bottomNav.classList.remove('hidden');
+                dashboardScreen.classList.remove('hidden');
+                setActiveNav('home');
+                triggerAnim(dashboardScreen);
+            } else if (name === 'grades') {
+                bottomNav.classList.remove('hidden');
+                gradesScreen.classList.remove('hidden');
+                setActiveNav('grades');
+                triggerAnim(gradesScreen);
+            }
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function triggerAnim(el) {
+            el.classList.remove('screen-fade');
+            void el.offsetWidth;
+            el.classList.add('screen-fade');
+        }
+
+        function setActiveNav(active) {
+            if (active === 'grades') {
+                navGradesBtn.classList.remove('text-sky-200/80');
+                navGradesBtn.classList.add('text-white', 'scale-110');
+            } else {
+                navGradesBtn.classList.add('text-sky-200/80');
+                navGradesBtn.classList.remove('text-white', 'scale-110');
+            }
+        }
+
+        // Helper: Modals
+        function openInfoModal(title, body) {
+            infoModalTitle.textContent = title;
+            infoModalBody.textContent = body;
+            infoModal.classList.remove('hidden');
+        }
+
+        // Event Listeners: Language
+        languageSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
+        document.querySelectorAll('.lang-cycle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const order = ['ckb', 'kmr', 'ar', 'en'];
+                const next = order[(order.indexOf(currentLang) + 1) % order.length];
+                applyLanguage(next);
+                showToast(i18n[next].label);
+            });
+        });
+
+        // Event Listeners: Password Visibility
+        togglePasswordBtn.addEventListener('click', () => {
+            const isPass = passwordInput.type === 'password';
+            passwordInput.type = isPass ? 'text' : 'password';
+            eyeIcon.classList.toggle('hidden', isPass);
+            eyeOffIcon.classList.toggle('hidden', !isPass);
+        });
+
+        // Event Listeners: Clear Cache
+        clearCacheBtn.addEventListener('click', () => {
+            localStorage.clear();
+            userCodeInput.value = '';
+            passwordInput.value = '';
+            loginError.classList.add('hidden');
+            showToast(i18n[currentLang].cacheCleared);
+        });
+
+        // Event Listeners: Strict Login Validation
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const code = userCodeInput.value.trim();
+            const pass = passwordInput.value.trim();
+
+            if (code === '476403' && pass === '17052010') {
+                loginError.classList.add('hidden');
+                localStorage.setItem('eh_logged_in', 'true');
+                showScreen('dashboard');
+            } else {
+                loginError.textContent = i18n[currentLang].error;
+                loginError.classList.remove('hidden');
+            }
+        });
+
+        // Event Listeners: Dashboard Menu Cards
+        document.querySelectorAll('[data-action="grades"]').forEach(btn => {
+            btn.addEventListener('click', () => showScreen('grades'));
+        });
+        document.querySelectorAll('[data-section]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                openInfoModal(btn.dataset.section, 'بەم زووانە ئەم بەشە بە تەواوی بەردەست دەبێت.');
+            });
+        });
+
+        // Event Listeners: Notifications & Announcement
+        const openNotif = () => openInfoModal('ئاگادارییەکان', 'پشوو - هەڵەبجە: بە بۆنەی یادکردنەوەی کیمیابارانی هەڵەبجەوە لە سەرجەم قوتابخانە و ناوەندەکانی خوێندن پشووی فەرمی دەبێت.');
+        document.getElementById('announcementBannerBtn').addEventListener('click', openNotif);
+        document.querySelectorAll('.open-notif-btn').forEach(btn => btn.addEventListener('click', openNotif));
+
+        // Event Listeners: Bottom Navigation Bar
+        navGradesBtn.addEventListener('click', () => showScreen('grades'));
+        navBookBtn.addEventListener('click', () => showScreen('dashboard'));
+        navHomeFab.addEventListener('click', () => showScreen('dashboard'));
+        navProfileBtn.addEventListener('click', () => profileModal.classList.remove('hidden'));
+
+        // Event Listeners: Modals Close & Logout
+        closeInfoModalBtn.addEventListener('click', () => infoModal.classList.add('hidden'));
+        infoModal.addEventListener('click', (e) => { if (e.target === infoModal) infoModal.classList.add('hidden'); });
+        closeProfileModalBtn.addEventListener('click', () => profileModal.classList.add('hidden'));
+        profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.classList.add('hidden'); });
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('eh_logged_in');
+            profileModal.classList.add('hidden');
+            userCodeInput.value = '';
+            passwordInput.value = '';
+            loginError.classList.add('hidden');
+            showScreen('login');
+        });
+
+        // Event Listeners: Grades Screen Actions
+        gradesSearchBtn.addEventListener('click', () => {
+            gradesSearchBtn.disabled = true;
+            searchIcon.classList.add('hidden');
+            searchSpinner.classList.remove('hidden');
+            gradesEmptyText.style.opacity = '0.4';
+
+            setTimeout(() => {
+                gradesSearchBtn.disabled = false;
+                searchIcon.classList.remove('hidden');
+                searchSpinner.classList.add('hidden');
+                gradesEmptyText.style.opacity = '1';
+                showToast('هیچ نمرەیەک بۆ ئەم وەرز و خولە نەدۆزرایەوە.');
+            }, 600);
+        });
+
+        // Exam results: show 2.png in image modal
+        examResultsBtn.addEventListener('click', () => {
+            examImgModal.classList.remove('hidden');
+        });
+        closeExamImgBtn.addEventListener('click', () => {
+            examImgModal.classList.add('hidden');
+        });
+        examImgModal.addEventListener('click', (e) => {
+            if (e.target === examImgModal) examImgModal.classList.add('hidden');
+        });
+
+        // Initialize App State
+        applyLanguage(currentLang);
+        if (localStorage.getItem('eh_logged_in') === 'true') {
+            showScreen('dashboard');
+        } else {
+            showScreen('login');
+        }
+    </script>
+</body>
+</html>
